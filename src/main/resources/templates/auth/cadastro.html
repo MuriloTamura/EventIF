@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Cadastro')}"></head>
+
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container my-5 flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 fw-bold text-center mb-4">Criar Conta de Participante</h1>
+
+                    <form th:action="@{/cadastro}" th:object="${usuario}" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome completo</label>
+                            <input type="text" id="nome" th:field="*{nome}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'"
+                                   placeholder="Seu nome completo">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}"
+                                 th:errors="*{nome}">Erro no nome</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-mail</label>
+                            <input type="email" id="email" th:field="*{email}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"
+                                   placeholder="seu@email.com">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}"
+                                 th:errors="*{email}">Erro no e-mail</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="senha" class="form-label">Senha</label>
+                            <input type="password" id="senha" th:field="*{senha}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('senha')} ? 'is-invalid'"
+                                   placeholder="Mínimo de 6 caracteres">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('senha')}"
+                                 th:errors="*{senha}">Erro na senha</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 mb-3">
+                            <i class="bi bi-person-plus me-1"></i>Cadastrar
+                        </button>
+                    </form>
+
+                    <div class="text-center small">
+                        Já possui conta?
+                        <a th:href="@{/login}" class="text-success fw-semibold text-decoration-none">
+                            Faça login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
