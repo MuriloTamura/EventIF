@@ -3,6 +3,7 @@ services:
     image: postgres:16-alpine
     container_name: eventif-db
     environment:
+      TZ: America/Fortaleza
       POSTGRES_DB: eventif
       POSTGRES_USER: eventif
       POSTGRES_PASSWORD: eventif
@@ -25,11 +26,14 @@ services:
       db:
         condition: service_healthy
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/eventif
-      SPRING_DATASOURCE_USERNAME: eventif
-      SPRING_DATASOURCE_PASSWORD: eventif
+      TZ: America/Fortaleza
+      DB_URL: jdbc:postgresql://db:5432/eventif
+      DB_USER: eventif
+      DB_PASS: eventif
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_OPEN_IN_VIEW: "true"
+      SPRING_JPA_SHOW_SQL: "false"
+      SPRING_THYMELEAF_CACHE: "true"
 
 volumes:
   postgres_data:

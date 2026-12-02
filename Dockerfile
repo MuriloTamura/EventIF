@@ -15,7 +15,8 @@ FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /app
 
-RUN addgroup -S spring && adduser -S spring -G spring
+RUN apk add --no-cache tzdata \
+    && addgroup -S spring && adduser -S spring -G spring
 
 COPY --from=build /app/target/*.jar /app/app.jar
 
@@ -23,4 +24,4 @@ USER spring:spring
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-Duser.timezone=America/Fortaleza", "-jar", "/app/app.jar"]
