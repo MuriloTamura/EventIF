@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Gerenciar Categorias')}"></head>
+
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container my-4 flex-grow-1">
+    <h1 class="h3 fw-bold mb-4">
+        <i class="bi bi-tags text-success me-2"></i>Gerenciar Categorias
+    </h1>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h2 class="h6 mb-0 fw-bold"
+                th:text="${categoria.id != null} ? 'Editar Categoria' : 'Nova Categoria'">Nova Categoria</h2>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/admin/categorias}" th:object="${categoria}" method="post"
+                  class="row g-3 align-items-start" novalidate>
+                <input type="hidden" th:field="*{id}">
+
+                <div class="col-md-8">
+                    <label for="nome" class="form-label">Nome da categoria</label>
+                    <input type="text" id="nome" th:field="*{nome}" class="form-control"
+                           th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'"
+                           placeholder="Ex: Tecnologia e Computação">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">
+                        Erro no nome
+                    </div>
+                </div>
+
+                <div class="col-md-4 d-flex gap-2 align-items-end" style="padding-top: 2rem;">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-lg me-1"></i>Salvar
+                    </button>
+                    <a th:if="${categoria.id != null}" th:href="@{/admin/categorias}"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h2 class="h6 mb-0 fw-bold">Categorias Cadastradas</h2>
+        </div>
+        <div class="card-body p-0">
+            <div th:if="${categorias.isEmpty()}" class="p-4 text-center text-muted">
+                Nenhuma categoria cadastrada.
+            </div>
+
+            <div class="table-responsive" th:if="${!categorias.isEmpty()}">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="cat : ${categorias}">
+                        <td th:text="${cat.id}">1</td>
+                        <td class="fw-semibold" th:text="${cat.nome}">Categoria</td>
+                        <td class="text-end">
+                            <a th:href="@{/admin/categorias(editarId=${cat.id})}"
+                               class="btn btn-outline-primary btn-sm me-1">
+                                <i class="bi bi-pencil me-1"></i>Editar
+                            </a>
+                            <form th:action="@{/admin/categorias/{id}/excluir(id=${cat.id})}"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Deseja realmente excluir esta categoria?');">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash me-1"></i>Excluir
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

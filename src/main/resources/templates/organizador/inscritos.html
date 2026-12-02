@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Inscritos e Presenças')}"></head>
+
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container my-4 flex-grow-1">
+    <div class="mb-3">
+        <a th:href="@{/organizador/eventos/{eventoId}/atividades(eventoId=${atividade.evento.id})}"
+           class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Voltar para Atividades
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <p class="text-muted small mb-1" th:text="${atividade.evento.titulo}">Evento</p>
+            <h1 class="h4 fw-bold mb-1" th:text="${atividade.titulo}">Atividade</h1>
+            <p class="text-muted small mb-0">
+                <i class="bi bi-person me-1"></i>Ministrante: <span th:text="${atividade.ministrante}">Ministrante</span>
+                &mdash;
+                <i class="bi bi-clock ms-2 me-1"></i>
+                <span th:text="${#temporals.format(atividade.inicio, 'dd/MM/yyyy HH:mm')}">Início</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h2 class="h6 mb-0 fw-bold">Lista de Inscritos e Frequência</h2>
+            <span class="badge bg-success-subtle text-success border border-success-subtle"
+                  th:text="${inscricoes.size()} + ' inscrito(s)'">0 inscrito(s)</span>
+        </div>
+
+        <div class="card-body p-0">
+            <div th:if="${inscricoes.isEmpty()}" class="p-4 text-center text-muted">
+                Nenhum participante inscrito nesta atividade até o momento.
+            </div>
+
+            <form th:if="${!inscricoes.isEmpty()}"
+                  th:action="@{/organizador/atividades/{atividadeId}/presencas(atividadeId=${atividade.id})}"
+                  method="post">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Participante</th>
+                            <th>E-mail</th>
+                            <th>Data da Inscrição</th>
+                            <th class="text-center">Presente</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="inscricao : ${inscricoes}">
+                            <td class="fw-semibold" th:text="${inscricao.usuario.nome}">Participante</td>
+                            <td th:text="${inscricao.usuario.email}">email@eventif.edu.br</td>
+                            <td class="small"
+                                th:text="${#temporals.format(inscricao.dataHora, 'dd/MM/yyyy HH:mm')}">
+                                01/01/2026 10:00
+                            </td>
+                            <td class="text-center">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="presentesIds"
+                                       th:value="${inscricao.id}"
+                                       th:checked="${inscricao.presente}">
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-3 bg-light border-top d-flex justify-content-end">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check2-square me-1"></i>Salvar Presenças
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
