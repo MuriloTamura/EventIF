@@ -1,6 +1,7 @@
 package br.edu.ifce.eventif.service;
 
 import br.edu.ifce.eventif.dto.EventoDTO;
+import br.edu.ifce.eventif.exception.RecursoNaoEncontradoException;
 import br.edu.ifce.eventif.exception.RegraNegocioException;
 import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Categoria;
@@ -138,7 +139,7 @@ public class EventoService {
 
     private Evento buscarPorId(Long id) {
         return eventoRepository.findById(id)
-                .orElseThrow(() -> new RegraNegocioException("Evento não encontrado."));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Evento não encontrado."));
     }
 
     private void validarEventoNaoEncerrado(Evento evento, String mensagem) {

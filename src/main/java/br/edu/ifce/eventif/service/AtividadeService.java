@@ -1,6 +1,7 @@
 package br.edu.ifce.eventif.service;
 
 import br.edu.ifce.eventif.dto.AtividadeDTO;
+import br.edu.ifce.eventif.exception.RecursoNaoEncontradoException;
 import br.edu.ifce.eventif.exception.RegraNegocioException;
 import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Evento;
@@ -30,13 +31,13 @@ public class AtividadeService {
     @Transactional(readOnly = true)
     public Atividade buscarPorId(Long atividadeId) {
         return atividadeRepository.findById(atividadeId)
-                .orElseThrow(() -> new RegraNegocioException("Atividade não encontrada."));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Atividade não encontrada."));
     }
 
     @Transactional
     public Atividade buscarPorIdParaAtualizacao(Long atividadeId) {
         return atividadeRepository.findByIdForUpdate(atividadeId)
-                .orElseThrow(() -> new RegraNegocioException("Atividade não encontrada."));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Atividade não encontrada."));
     }
 
     @Transactional(readOnly = true)
