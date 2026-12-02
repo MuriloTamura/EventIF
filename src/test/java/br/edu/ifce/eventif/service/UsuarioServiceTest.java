@@ -6,6 +6,7 @@ import br.edu.ifce.eventif.model.Perfil;
 import br.edu.ifce.eventif.model.Usuario;
 import br.edu.ifce.eventif.repository.PerfilRepository;
 import br.edu.ifce.eventif.repository.UsuarioRepository;
+import br.edu.ifce.eventif.security.SessaoUsuarioService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -20,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -34,6 +36,9 @@ class UsuarioServiceTest {
 
     @Mock
     private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private SessaoUsuarioService sessaoUsuarioService;
 
     @InjectMocks
     private UsuarioService usuarioService;
@@ -88,10 +93,22 @@ class UsuarioServiceTest {
         when(usuarioRepository.findById(10L)).thenReturn(Optional.of(usuario));
         when(perfilRepository.findByNome("ROLE_ORGANIZADOR")).thenReturn(Optional.of(organizador));
 
-        usuarioService.alternarPerfilOrganizador(10L);
+        usuarioService.alternarPerfilOrganizador(10L, "admin@ifce.edu.br");
         assertTrue(usuario.getPerfis().stream().anyMatch(p -> "ROLE_ORGANIZADOR".equals(p.getNome())));
 
-        usuarioService.alternarPerfilOrganizador(10L);
+        usuarioService.alternarPerfilOrganizador(10L, "admin@ifce.edu.br");
         assertFalse(usuario.getPerfis().stream().anyMatch(p -> "ROLE_ORGANIZADOR".equals(p.getNome())));
+        verify(sessaoUsuarioService, times(2)).expirarSessoesPorEmail("joao@ifce.edu.br");
+    }
+
+    @Test
+    void deveLancarExcecaoQuandoAdminTentaAlterarProprioPerfil() {
+        Usuario admin = new Usuario("Admin", "admin@ifce.edu.br", "hash");
+        admin.setId(1L);
+
+        when(usuarioRepository.findById(1L)).thenReturn(Optional.of(admin));
+
+        assertThrows(RegraNegocioException.class,
+                () -> usuarioService.alternarPerfilOrganizador(1L, "admin@ifce.edu.br"));
     }
 }

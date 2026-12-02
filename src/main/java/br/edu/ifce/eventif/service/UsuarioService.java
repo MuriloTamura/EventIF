@@ -6,6 +6,7 @@ import br.edu.ifce.eventif.model.Perfil;
 import br.edu.ifce.eventif.model.Usuario;
 import br.edu.ifce.eventif.repository.PerfilRepository;
 import br.edu.ifce.eventif.repository.UsuarioRepository;
+import br.edu.ifce.eventif.security.SessaoUsuarioService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,13 +22,16 @@ public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final PerfilRepository perfilRepository;
     private final PasswordEncoder passwordEncoder;
+    private final SessaoUsuarioService sessaoUsuarioService;
 
     public UsuarioService(UsuarioRepository usuarioRepository,
                           PerfilRepository perfilRepository,
-                          PasswordEncoder passwordEncoder) {
+                          PasswordEncoder passwordEncoder,
+                          SessaoUsuarioService sessaoUsuarioService) {
         this.usuarioRepository = usuarioRepository;
         this.perfilRepository = perfilRepository;
         this.passwordEncoder = passwordEncoder;
+        this.sessaoUsuarioService = sessaoUsuarioService;
     }
 
     @Transactional
@@ -63,9 +67,14 @@ public class UsuarioService {
     }
 
     @Transactional
-    public void alternarPerfilOrganizador(Long usuarioId) {
+    public void alternarPerfilOrganizador(Long usuarioId, String emailAdminLogado) {
         Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new RegraNegocioException("Usuário não encontrado."));
+
+        if (emailAdminLogado != null
+                && usuario.getEmail().equalsIgnoreCase(emailAdminLogado.trim())) {
+            throw new RegraNegocioException("Você não pode alterar o seu próprio perfil.");
+        }
 
         Perfil perfilOrganizador = perfilRepository.findByNome(ROLE_ORGANIZADOR)
                 .orElseThrow(() -> new RegraNegocioException("Perfil de organizador não encontrado."));
@@ -80,5 +89,6 @@ public class UsuarioService {
         }
 
         usuarioRepository.save(usuario);
+        sessaoUsuarioService.expirarSessoesPorEmail(usuario.getEmail());
     }
 }
