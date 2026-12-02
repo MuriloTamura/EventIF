@@ -5,7 +5,16 @@ import br.edu.ifce.eventif.exception.RegraNegocioException;
 import br.edu.ifce.eventif.model.Categoria;
 import br.edu.ifce.eventif.service.CategoriaService;
 import br.edu.ifce.eventif.service.UsuarioService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -17,16 +26,23 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.security.Principal;
+
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
 
     private final CategoriaService categoriaService;
     private final UsuarioService usuarioService;
+    private final UserDetailsService userDetailsService;
+    private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
 
-    public AdminController(CategoriaService categoriaService, UsuarioService usuarioService) {
+    public AdminController(CategoriaService categoriaService,
+                           UsuarioService usuarioService,
+                           UserDetailsService userDetailsService) {
         this.categoriaService = categoriaService;
         this.usuarioService = usuarioService;
+        this.userDetailsService = userDetailsService;
     }
 
     @GetMapping("/categorias")
@@ -79,8 +95,23 @@ public class AdminController {
     }
 
     @PostMapping("/usuarios/{id}/alternar-organizador")
-    public String alternarPerfilOrganizador(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    public String alternarPerfilOrganizador(@PathVariable Long id,
+                                            Principal principal,
+                                            HttpServletRequest request,
+                                            HttpServletResponse response,
+                                            RedirectAttributes redirectAttributes) {
         usuarioService.alternarPerfilOrganizador(id);
+
+        if (principal != null) {
+            UserDetails userDetails = userDetailsService.loadUserByUsername(principal.getName());
+            UsernamePasswordAuthenticationToken auth =
+                    new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+            SecurityContext context = SecurityContextHolder.createEmptyContext();
+            context.setAuthentication(auth);
+            SecurityContextHolder.setContext(context);
+            securityContextRepository.saveContext(context, request, response);
+        }
+
         redirectAttributes.addFlashAttribute("sucesso", "Perfil de organizador atualizado com sucesso!");
         return "redirect:/admin/usuarios";
     }
