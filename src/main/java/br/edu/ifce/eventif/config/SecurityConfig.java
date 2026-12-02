@@ -32,6 +32,7 @@ public class SecurityConfig {
                                 "/webjars/**",
                                 "/error"
                         ).permitAll()
+                        .requestMatchers("/participante/**").hasRole("PARTICIPANTE")
                         .requestMatchers("/organizador/**").hasRole("ORGANIZADOR")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()

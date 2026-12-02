@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Certificado de Participação')}"></head>
+
+<body class="bg-body-tertiary">
+<style>
+    .certificado-box {
+        border: 8px double #198754;
+        background-color: #ffffff;
+    }
+
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+
+        body {
+            background: #fff !important;
+        }
+
+        .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .certificado-box {
+            box-shadow: none !important;
+        }
+    }
+</style>
+
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+        <a th:href="@{/participante/inscricoes}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Voltar para Minhas Inscrições
+        </a>
+        <button type="button" class="btn btn-success" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i>Imprimir / Salvar PDF
+        </button>
+    </div>
+
+    <div class="certificado-box p-4 p-md-5 shadow-sm rounded-1">
+        <div class="text-center border-bottom pb-3 mb-4">
+            <p class="text-uppercase text-success fw-bold small mb-1">
+                Instituto Federal de Educação, Ciência e Tecnologia do Ceará - IFCE / EventIF
+            </p>
+            <h1 class="h2 fw-bold text-uppercase mb-0">CERTIFICADO DE PARTICIPAÇÃO</h1>
+        </div>
+
+        <p class="fs-5 lh-lg text-justify mb-4">
+            Certificamos que <strong th:text="${usuario.nome}">Nome do Participante</strong>
+            participou do evento <strong th:text="${evento.titulo}">Título do Evento</strong>,
+            realizado em <strong th:text="${evento.local}">Local do Evento</strong>,
+            no período de
+            <strong th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">01/01/2026</strong>
+            a
+            <strong th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">02/01/2026</strong>,
+            totalizando <strong th:text="${cargaHorariaTotal} + ' horas'">6 horas</strong>
+            de carga horária nas atividades abaixo relacionadas:
+        </p>
+
+        <div class="table-responsive mb-5">
+            <table class="table table-bordered align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Atividade</th>
+                    <th>Tipo</th>
+                    <th>Ministrante</th>
+                    <th class="text-center">Carga Horária</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="inscricao : ${inscricoesPresentes}">
+                    <td class="fw-semibold" th:text="${inscricao.atividade.titulo}">Atividade</td>
+                    <td th:text="${inscricao.atividade.tipo}">PALESTRA</td>
+                    <td th:text="${inscricao.atividade.ministrante}">Ministrante</td>
+                    <td class="text-center" th:text="${inscricao.atividade.cargaHoraria} + 'h'">2h</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row align-items-end pt-3">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <p class="text-muted small mb-0">
+                    Emitido em <span th:text="${#temporals.format(dataEmissao, 'dd/MM/yyyy')}">02/12/2026</span>
+                </p>
+            </div>
+            <div class="col-md-6 text-center">
+                <div class="border-top border-dark pt-2 mx-auto" style="max-width: 280px;">
+                    <p class="fw-semibold mb-0" th:text="${evento.organizador.nome}">Coordenação do Evento</p>
+                    <p class="text-muted small mb-0">Coordenação do Evento &mdash; EventIF / IFCE</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
