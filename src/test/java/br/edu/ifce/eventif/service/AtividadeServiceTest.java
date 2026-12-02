@@ -5,6 +5,7 @@ import br.edu.ifce.eventif.exception.RegraNegocioException;
 import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Evento;
 import br.edu.ifce.eventif.model.Inscricao;
+import br.edu.ifce.eventif.model.enums.StatusEvento;
 import br.edu.ifce.eventif.model.enums.TipoAtividade;
 import br.edu.ifce.eventif.repository.AtividadeRepository;
 import org.junit.jupiter.api.Test;
@@ -107,6 +108,23 @@ class AtividadeServiceTest {
 
         assertThrows(RegraNegocioException.class,
                 () -> atividadeService.atualizar(5L, dto, "org@ifce.edu.br"));
+    }
+
+    @Test
+    void deveLancarExcecaoAoCriarAtividadeEmEventoEncerrado() {
+        LocalDateTime inicioEvento = LocalDateTime.now().plusDays(10);
+        Evento evento = new Evento();
+        evento.setId(1L);
+        evento.setStatus(StatusEvento.ENCERRADO);
+        evento.setDataInicio(inicioEvento);
+        evento.setDataFim(inicioEvento.plusDays(2));
+
+        AtividadeDTO dto = criarDtoValido(inicioEvento.plusHours(1), inicioEvento.plusHours(3), 30);
+
+        when(eventoService.buscarDoOrganizador(1L, "org@ifce.edu.br")).thenReturn(evento);
+
+        assertThrows(RegraNegocioException.class,
+                () -> atividadeService.criar(1L, dto, "org@ifce.edu.br"));
     }
 
     private AtividadeDTO criarDtoValido(LocalDateTime inicio, LocalDateTime fim, int vagas) {

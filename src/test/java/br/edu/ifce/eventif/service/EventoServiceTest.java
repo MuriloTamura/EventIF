@@ -1,6 +1,7 @@
 package br.edu.ifce.eventif.service;
 
 import br.edu.ifce.eventif.dto.EventoDTO;
+import br.edu.ifce.eventif.exception.RecursoNaoEncontradoException;
 import br.edu.ifce.eventif.exception.RegraNegocioException;
 import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Categoria;
@@ -20,6 +21,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
@@ -135,5 +137,125 @@ class EventoServiceTest {
 
         assertThrows(RegraNegocioException.class,
                 () -> eventoService.encerrar(1L, "dono@ifce.edu.br"));
+    }
+
+    @Test
+    void deveLancarExcecaoAoPublicarEventoQueNaoEstaEmRascunho() {
+        Usuario dono = new Usuario("Dono", "dono@ifce.edu.br", "hash");
+        Evento evento = new Evento();
+        evento.setId(1L);
+        evento.setOrganizador(dono);
+        evento.setStatus(StatusEvento.PUBLICADO);
+        evento.getAtividades().add(new Atividade());
+
+        when(eventoRepository.findById(1L)).thenReturn(Optional.of(evento));
+
+        RegraNegocioException ex = assertThrows(RegraNegocioException.class,
+                () -> eventoService.publicar(1L, "dono@ifce.edu.br"));
+        assertEquals("Apenas eventos em rascunho podem ser publicados.", ex.getMessage());
+    }
+
+    @Test
+    void deveLancarExcecaoAoAtualizarDatasDeixandoAtividadeForaDoPeriodo() {
+        LocalDateTime inicioOriginal = LocalDateTime.now().plusDays(10).withHour(8).withMinute(0);
+        LocalDateTime fimOriginal = inicioOriginal.plusDays(2).withHour(18).withMinute(0);
+
+        Usuario dono = new Usuario("Dono", "dono@ifce.edu.br", "hash");
+        Evento evento = new Evento();
+        evento.setId(1L);
+        evento.setOrganizador(dono);
+        evento.setStatus(StatusEvento.RASCUNHO);
+        evento.setDataInicio(inicioOriginal);
+        evento.setDataFim(fimOriginal);
+
+        Atividade atividade = new Atividade();
+        atividade.setTitulo("Minicurso Spring Boot");
+        atividade.setInicio(inicioOriginal.plusDays(1).withHour(14).withMinute(0));
+        atividade.setFim(inicioOriginal.plusDays(1).withHour(18).withMinute(0));
+        evento.getAtividades().add(atividade);
+
+        EventoDTO dto = new EventoDTO();
+        dto.setTitulo("Semana Tech");
+        dto.setDescricao("Descrição");
+        dto.setLocal("Auditório");
+        dto.setDataInicio(inicioOriginal);
+        dto.setDataFim(inicioOriginal.withHour(18).withMinute(0));
+        dto.setCategoriaId(1L);
+
+        when(eventoRepository.findById(1L)).thenReturn(Optional.of(evento));
+
+        RegraNegocioException ex = assertThrows(RegraNegocioException.class,
+                () -> eventoService.atualizar(1L, dto, "dono@ifce.edu.br"));
+        assertTrue(ex.getMessage().contains("Minicurso Spring Boot"));
+    }
+
+    @Test
+    void deveLancarExcecaoAoEditarEventoEncerrado() {
+        LocalDateTime inicio = LocalDateTime.now().plusDays(5);
+        Usuario dono = new Usuario("Dono", "dono@ifce.edu.br", "hash");
+        Evento evento = new Evento();
+        evento.setId(1L);
+        evento.setOrganizador(dono);
+        evento.setStatus(StatusEvento.ENCERRADO);
+
+        EventoDTO dto = new EventoDTO();
+        dto.setTitulo("Semana Tech");
+        dto.setDescricao("Descrição");
+        dto.setLocal("Auditório");
+        dto.setDataInicio(inicio);
+        dto.setDataFim(inicio.plusDays(1));
+        dto.setCategoriaId(1L);
+
+        when(eventoRepository.findById(1L)).thenReturn(Optional.of(evento));
+
+        assertThrows(RegraNegocioException.class,
+                () -> eventoService.atualizar(1L, dto, "dono@ifce.edu.br"));
+    }
+
+    @Test
+    void devePriorizarAccessDeniedAntesDeValidarEventoEncerrado() {
+        LocalDateTime inicio = LocalDateTime.now().plusDays(5);
+        Usuario dono = new Usuario("Dono", "dono@ifce.edu.br", "hash");
+        Evento evento = new Evento();
+        evento.setId(1L);
+        evento.setOrganizador(dono);
+        evento.setStatus(StatusEvento.ENCERRADO);
+
+        EventoDTO dto = new EventoDTO();
+        dto.setTitulo("Semana Tech");
+        dto.setDescricao("Descrição");
+        dto.setLocal("Auditório");
+        dto.setDataInicio(inicio);
+        dto.setDataFim(inicio.plusDays(1));
+        dto.setCategoriaId(1L);
+
+        when(eventoRepository.findById(1L)).thenReturn(Optional.of(evento));
+
+        assertThrows(AccessDeniedException.class,
+                () -> eventoService.atualizar(1L, dto, "invasor@ifce.edu.br"));
+        assertThrows(AccessDeniedException.class,
+                () -> eventoService.excluir(1L, "invasor@ifce.edu.br"));
+    }
+
+    @Test
+    void deveLancarExcecaoAoExcluirEventoEncerrado() {
+        Usuario dono = new Usuario("Dono", "dono@ifce.edu.br", "hash");
+        Evento evento = new Evento();
+        evento.setId(1L);
+        evento.setOrganizador(dono);
+        evento.setStatus(StatusEvento.ENCERRADO);
+
+        when(eventoRepository.findById(1L)).thenReturn(Optional.of(evento));
+
+        assertThrows(RegraNegocioException.class,
+                () -> eventoService.excluir(1L, "dono@ifce.edu.br"));
+    }
+
+    @Test
+    void deveLancarRecursoNaoEncontradoQuandoEventoNaoExiste() {
+        when(eventoRepository.findById(999L)).thenReturn(Optional.empty());
+
+        assertThrows(RecursoNaoEncontradoException.class,
+                () -> eventoService.buscarDoOrganizador(999L, "dono@ifce.edu.br"));
     }
 }

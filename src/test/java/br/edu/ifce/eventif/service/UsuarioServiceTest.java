@@ -111,4 +111,15 @@ class UsuarioServiceTest {
         assertThrows(RegraNegocioException.class,
                 () -> usuarioService.alternarPerfilOrganizador(1L, "admin@ifce.edu.br"));
     }
+
+    @Test
+    void deveNormalizarEmailAoBuscarPorEmail() {
+        Usuario usuario = new Usuario("Maria", "maria@ifce.edu.br", "hash");
+        when(usuarioRepository.findByEmail("maria@ifce.edu.br")).thenReturn(Optional.of(usuario));
+
+        Usuario encontrado = usuarioService.buscarPorEmail("  MARIA@IFCE.EDU.BR ");
+
+        assertEquals("maria@ifce.edu.br", encontrado.getEmail());
+        verify(usuarioRepository).findByEmail("maria@ifce.edu.br");
+    }
 }
