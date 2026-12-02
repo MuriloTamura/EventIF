@@ -1,5 +1,6 @@
 package br.edu.ifce.eventif.security;
 
+import br.edu.ifce.eventif.service.UsuarioService;
 import org.springframework.security.core.session.SessionInformation;
 import org.springframework.security.core.session.SessionRegistry;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,10 +18,10 @@ public class SessaoUsuarioService {
     }
 
     public void expirarSessoesPorEmail(String email) {
-        if (email == null || email.isBlank()) {
+        String emailNormalizado = UsuarioService.normalizarEmail(email);
+        if (emailNormalizado.isBlank()) {
             return;
         }
-        String emailNormalizado = email.trim().toLowerCase();
 
         for (Object principal : sessionRegistry.getAllPrincipals()) {
             if (correspondeAoEmail(principal, emailNormalizado)) {
@@ -34,11 +35,10 @@ public class SessaoUsuarioService {
 
     private boolean correspondeAoEmail(Object principal, String emailNormalizado) {
         if (principal instanceof UserDetails userDetails) {
-            return userDetails.getUsername() != null
-                    && userDetails.getUsername().trim().toLowerCase().equals(emailNormalizado);
+            return UsuarioService.normalizarEmail(userDetails.getUsername()).equals(emailNormalizado);
         }
         if (principal instanceof String username) {
-            return username.trim().toLowerCase().equals(emailNormalizado);
+            return UsuarioService.normalizarEmail(username).equals(emailNormalizado);
         }
         return false;
     }

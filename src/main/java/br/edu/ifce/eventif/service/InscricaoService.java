@@ -72,7 +72,8 @@ public class InscricaoService {
         Inscricao inscricao = inscricaoRepository.findById(inscricaoId)
                 .orElseThrow(() -> new RegraNegocioException("Inscrição não encontrada."));
 
-        if (!inscricao.getUsuario().getEmail().equalsIgnoreCase(emailParticipante)) {
+        if (!UsuarioService.normalizarEmail(inscricao.getUsuario().getEmail())
+                .equals(UsuarioService.normalizarEmail(emailParticipante))) {
             throw new AccessDeniedException("Você não pode cancelar a inscrição de outro participante.");
         }
 

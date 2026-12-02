@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class UsuarioService {
@@ -34,9 +35,16 @@ public class UsuarioService {
         this.sessaoUsuarioService = sessaoUsuarioService;
     }
 
+    public static String normalizarEmail(String email) {
+        if (email == null) {
+            return "";
+        }
+        return email.trim().toLowerCase(Locale.ROOT);
+    }
+
     @Transactional
     public Usuario cadastrarParticipante(CadastroUsuarioDTO dto) {
-        String emailNormalizado = dto.getEmail().trim().toLowerCase();
+        String emailNormalizado = normalizarEmail(dto.getEmail());
         if (usuarioRepository.existsByEmail(emailNormalizado)) {
             throw new RegraNegocioException("Já existe uma conta cadastrada com este e-mail.");
         }
@@ -57,7 +65,8 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public Usuario buscarPorEmail(String email) {
-        return usuarioRepository.findByEmail(email)
+        String emailNormalizado = normalizarEmail(email);
+        return usuarioRepository.findByEmail(emailNormalizado)
                 .orElseThrow(() -> new RegraNegocioException("Usuário não encontrado."));
     }
 
@@ -72,7 +81,7 @@ public class UsuarioService {
                 .orElseThrow(() -> new RegraNegocioException("Usuário não encontrado."));
 
         if (emailAdminLogado != null
-                && usuario.getEmail().equalsIgnoreCase(emailAdminLogado.trim())) {
+                && normalizarEmail(usuario.getEmail()).equals(normalizarEmail(emailAdminLogado))) {
             throw new RegraNegocioException("Você não pode alterar o seu próprio perfil.");
         }
 

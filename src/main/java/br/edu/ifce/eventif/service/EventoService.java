@@ -59,7 +59,8 @@ public class EventoService {
     @Transactional(readOnly = true)
     public Evento buscarDoOrganizador(Long eventoId, String emailOrganizador) {
         Evento evento = buscarPorId(eventoId);
-        if (!evento.getOrganizador().getEmail().equalsIgnoreCase(emailOrganizador)) {
+        if (!UsuarioService.normalizarEmail(evento.getOrganizador().getEmail())
+                .equals(UsuarioService.normalizarEmail(emailOrganizador))) {
             throw new AccessDeniedException("Você não tem permissão para acessar ou alterar este evento.");
         }
         return evento;

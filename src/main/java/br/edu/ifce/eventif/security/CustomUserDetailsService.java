@@ -2,6 +2,7 @@ package br.edu.ifce.eventif.security;
 
 import br.edu.ifce.eventif.model.Usuario;
 import br.edu.ifce.eventif.repository.UsuarioRepository;
+import br.edu.ifce.eventif.service.UsuarioService;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -22,8 +23,9 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        Usuario usuario = usuarioRepository.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado com o e-mail: " + email));
+        String emailNormalizado = UsuarioService.normalizarEmail(email);
+        Usuario usuario = usuarioRepository.findByEmail(emailNormalizado)
+                .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado com o e-mail: " + emailNormalizado));
 
         List<SimpleGrantedAuthority> authorities = usuario.getPerfis().stream()
                 .map(perfil -> new SimpleGrantedAuthority(perfil.getNome()))
