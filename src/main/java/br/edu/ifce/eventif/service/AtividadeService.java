@@ -4,6 +4,7 @@ import br.edu.ifce.eventif.dto.AtividadeDTO;
 import br.edu.ifce.eventif.exception.RegraNegocioException;
 import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Evento;
+import br.edu.ifce.eventif.model.enums.StatusEvento;
 import br.edu.ifce.eventif.repository.AtividadeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,6 +43,7 @@ public class AtividadeService {
     @Transactional
     public Atividade criar(Long eventoId, AtividadeDTO dto, String emailOrganizador) {
         Evento evento = eventoService.buscarDoOrganizador(eventoId, emailOrganizador);
+        validarEventoNaoEncerrado(evento);
         validarPeriodoAtividade(dto, evento);
 
         Atividade atividade = new Atividade();
@@ -54,6 +56,7 @@ public class AtividadeService {
     @Transactional
     public Atividade atualizar(Long atividadeId, AtividadeDTO dto, String emailOrganizador) {
         Atividade atividade = buscarDoOrganizador(atividadeId, emailOrganizador);
+        validarEventoNaoEncerrado(atividade.getEvento());
         validarPeriodoAtividade(dto, atividade.getEvento());
 
         if (dto.getVagas() < atividade.getInscricoes().size()) {
@@ -67,8 +70,15 @@ public class AtividadeService {
     @Transactional
     public void excluir(Long atividadeId, String emailOrganizador) {
         Atividade atividade = buscarDoOrganizador(atividadeId, emailOrganizador);
+        validarEventoNaoEncerrado(atividade.getEvento());
         atividade.getEvento().getAtividades().remove(atividade);
         atividadeRepository.delete(atividade);
+    }
+
+    private void validarEventoNaoEncerrado(Evento evento) {
+        if (evento.getStatus() == StatusEvento.ENCERRADO) {
+            throw new RegraNegocioException("Não é possível alterar atividades de um evento encerrado.");
+        }
     }
 
     private void validarPeriodoAtividade(AtividadeDTO dto, Evento evento) {

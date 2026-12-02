@@ -2,6 +2,7 @@ package br.edu.ifce.eventif.service;
 
 import br.edu.ifce.eventif.dto.EventoDTO;
 import br.edu.ifce.eventif.exception.RegraNegocioException;
+import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Categoria;
 import br.edu.ifce.eventif.model.Evento;
 import br.edu.ifce.eventif.model.Usuario;
@@ -88,7 +89,9 @@ public class EventoService {
     @Transactional
     public Evento atualizar(Long eventoId, EventoDTO dto, String emailOrganizador) {
         Evento evento = buscarDoOrganizador(eventoId, emailOrganizador);
+        validarEventoNaoEncerrado(evento, "Eventos encerrados não podem ser editados.");
         validarPeriodo(dto.getDataInicio(), dto.getDataFim());
+        validarAtividadesNoPeriodo(evento, dto.getDataInicio(), dto.getDataFim());
 
         Categoria categoria = categoriaService.buscarPorId(dto.getCategoriaId());
 
@@ -105,12 +108,16 @@ public class EventoService {
     @Transactional
     public void excluir(Long eventoId, String emailOrganizador) {
         Evento evento = buscarDoOrganizador(eventoId, emailOrganizador);
+        validarEventoNaoEncerrado(evento, "Eventos encerrados não podem ser excluídos.");
         eventoRepository.delete(evento);
     }
 
     @Transactional
     public Evento publicar(Long eventoId, String emailOrganizador) {
         Evento evento = buscarDoOrganizador(eventoId, emailOrganizador);
+        if (evento.getStatus() != StatusEvento.RASCUNHO) {
+            throw new RegraNegocioException("Apenas eventos em rascunho podem ser publicados.");
+        }
         if (evento.getAtividades().isEmpty()) {
             throw new RegraNegocioException("Cadastre pelo menos uma atividade antes de publicar o evento.");
         }
@@ -133,9 +140,24 @@ public class EventoService {
                 .orElseThrow(() -> new RegraNegocioException("Evento não encontrado."));
     }
 
+    private void validarEventoNaoEncerrado(Evento evento, String mensagem) {
+        if (evento.getStatus() == StatusEvento.ENCERRADO) {
+            throw new RegraNegocioException(mensagem);
+        }
+    }
+
     private void validarPeriodo(LocalDateTime dataInicio, LocalDateTime dataFim) {
         if (dataFim.isBefore(dataInicio)) {
             throw new RegraNegocioException("A data de término do evento não pode ser anterior à data de início.");
+        }
+    }
+
+    private void validarAtividadesNoPeriodo(Evento evento, LocalDateTime novoInicio, LocalDateTime novoFim) {
+        for (Atividade atividade : evento.getAtividades()) {
+            if (atividade.getInicio().isBefore(novoInicio) || atividade.getFim().isAfter(novoFim)) {
+                throw new RegraNegocioException(
+                        "A atividade \"" + atividade.getTitulo() + "\" ficaria fora do novo período do evento.");
+            }
         }
     }
 }
