@@ -50,7 +50,7 @@ class InscricaoServiceTest {
                 LocalDateTime.now().plusDays(5), LocalDateTime.now().plusDays(5).plusHours(2));
 
         when(usuarioService.buscarPorEmail("aluno@ifce.edu.br")).thenReturn(usuario);
-        when(atividadeService.buscarPorId(10L)).thenReturn(atividade);
+        when(atividadeService.buscarPorIdParaAtualizacao(10L)).thenReturn(atividade);
         when(inscricaoRepository.existsByUsuarioIdAndAtividadeId(1L, 10L)).thenReturn(false);
         when(inscricaoRepository.countByAtividadeId(10L)).thenReturn(5L);
         when(inscricaoRepository.findByUsuarioIdOrderByDataHoraDesc(1L)).thenReturn(List.of());
@@ -70,7 +70,7 @@ class InscricaoServiceTest {
                 LocalDateTime.now().plusDays(5), LocalDateTime.now().plusDays(5).plusHours(2));
 
         when(usuarioService.buscarPorEmail("aluno@ifce.edu.br")).thenReturn(usuario);
-        when(atividadeService.buscarPorId(10L)).thenReturn(atividade);
+        when(atividadeService.buscarPorIdParaAtualizacao(10L)).thenReturn(atividade);
 
         assertThrows(RegraNegocioException.class,
                 () -> inscricaoService.inscrever(10L, "aluno@ifce.edu.br"));
@@ -83,7 +83,7 @@ class InscricaoServiceTest {
                 LocalDateTime.now().plusDays(5), LocalDateTime.now().plusDays(5).plusHours(2));
 
         when(usuarioService.buscarPorEmail("aluno@ifce.edu.br")).thenReturn(usuario);
-        when(atividadeService.buscarPorId(10L)).thenReturn(atividade);
+        when(atividadeService.buscarPorIdParaAtualizacao(10L)).thenReturn(atividade);
         when(inscricaoRepository.existsByUsuarioIdAndAtividadeId(1L, 10L)).thenReturn(true);
 
         assertThrows(RegraNegocioException.class,
@@ -97,7 +97,7 @@ class InscricaoServiceTest {
                 LocalDateTime.now().plusDays(5), LocalDateTime.now().plusDays(5).plusHours(2));
 
         when(usuarioService.buscarPorEmail("aluno@ifce.edu.br")).thenReturn(usuario);
-        when(atividadeService.buscarPorId(10L)).thenReturn(atividade);
+        when(atividadeService.buscarPorIdParaAtualizacao(10L)).thenReturn(atividade);
         when(inscricaoRepository.existsByUsuarioIdAndAtividadeId(1L, 10L)).thenReturn(false);
         when(inscricaoRepository.countByAtividadeId(10L)).thenReturn(10L);
 
@@ -119,7 +119,7 @@ class InscricaoServiceTest {
         Inscricao inscricaoExistente = new Inscricao(usuario, existente);
 
         when(usuarioService.buscarPorEmail("aluno@ifce.edu.br")).thenReturn(usuario);
-        when(atividadeService.buscarPorId(10L)).thenReturn(nova);
+        when(atividadeService.buscarPorIdParaAtualizacao(10L)).thenReturn(nova);
         when(inscricaoRepository.existsByUsuarioIdAndAtividadeId(1L, 10L)).thenReturn(false);
         when(inscricaoRepository.countByAtividadeId(10L)).thenReturn(0L);
         when(inscricaoRepository.findByUsuarioIdOrderByDataHoraDesc(1L))

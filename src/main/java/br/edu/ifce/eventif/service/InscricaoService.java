@@ -37,7 +37,7 @@ public class InscricaoService {
     @Transactional
     public Inscricao inscrever(Long atividadeId, String emailParticipante) {
         Usuario usuario = usuarioService.buscarPorEmail(emailParticipante);
-        Atividade atividade = atividadeService.buscarPorId(atividadeId);
+        Atividade atividade = atividadeService.buscarPorIdParaAtualizacao(atividadeId);
 
         if (atividade.getEvento().getStatus() != StatusEvento.PUBLICADO) {
             throw new RegraNegocioException("Inscrições só são permitidas em eventos publicados.");

@@ -33,6 +33,12 @@ public class AtividadeService {
                 .orElseThrow(() -> new RegraNegocioException("Atividade não encontrada."));
     }
 
+    @Transactional
+    public Atividade buscarPorIdParaAtualizacao(Long atividadeId) {
+        return atividadeRepository.findByIdForUpdate(atividadeId)
+                .orElseThrow(() -> new RegraNegocioException("Atividade não encontrada."));
+    }
+
     @Transactional(readOnly = true)
     public Atividade buscarDoOrganizador(Long atividadeId, String emailOrganizador) {
         Atividade atividade = buscarPorId(atividadeId);
