@@ -4,7 +4,7 @@
 <head th:replace="~{fragments/layout :: head('Atividades do Evento')}"></head>
 
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
-<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<nav th:replace="~{fragments/layout :: navbar}" th:with="paginaAtiva='organizador'"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 
 <main class="container my-4 flex-grow-1">
@@ -28,8 +28,8 @@
                         <span th:text="${evento.local}">Local</span>
                     </p>
                 </div>
-                <span class="badge"
-                      th:classappend="${evento.status.name() == 'PUBLICADO'} ? 'bg-success' : (${evento.status.name() == 'RASCUNHO'} ? 'bg-warning text-dark' : 'bg-secondary')"
+                <span class="badge ev-badge"
+                      th:classappend="${evento.status.name() == 'PUBLICADO'} ? 'badge-status-publicado' : (${evento.status.name() == 'RASCUNHO'} ? 'badge-status-rascunho' : 'badge-status-encerrado')"
                       th:text="${evento.status}">RASCUNHO</span>
             </div>
         </div>
@@ -132,8 +132,9 @@
             <h2 class="h6 mb-0 fw-bold">Atividades Cadastradas</h2>
         </div>
         <div class="card-body p-0">
-            <div th:if="${atividades.isEmpty()}" class="p-4 text-center text-muted">
-                Nenhuma atividade cadastrada para este evento.
+            <div th:if="${atividades.isEmpty()}" class="ev-empty-state">
+                <i class="bi bi-list-task"></i>
+                <p class="mb-0">Nenhuma atividade cadastrada para este evento.</p>
             </div>
 
             <div class="table-responsive" th:if="${!atividades.isEmpty()}">
@@ -153,7 +154,8 @@
                     <tr th:each="atv : ${atividades}">
                         <td class="fw-semibold" th:text="${atv.titulo}">Atividade</td>
                         <td>
-                            <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle"
+                            <span class="badge ev-badge"
+                                  th:classappend="${atv.tipo.name() == 'PALESTRA'} ? 'badge-tipo-palestra' : (${atv.tipo.name() == 'MINICURSO'} ? 'badge-tipo-minicurso' : 'badge-tipo-oficina')"
                                   th:text="${atv.tipo}">PALESTRA</span>
                         </td>
                         <td th:text="${atv.ministrante}">Ministrante</td>

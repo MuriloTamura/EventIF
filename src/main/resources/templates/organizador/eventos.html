@@ -4,7 +4,7 @@
 <head th:replace="~{fragments/layout :: head('Meus Eventos')}"></head>
 
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
-<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<nav th:replace="~{fragments/layout :: navbar}" th:with="paginaAtiva='organizador'"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 
 <main class="container my-4 flex-grow-1">
@@ -19,9 +19,9 @@
 
     <div class="card border-0 shadow-sm">
         <div class="card-body p-0">
-            <div th:if="${eventos.isEmpty()}" class="p-5 text-center text-muted">
-                <i class="bi bi-calendar-plus display-5"></i>
-                <p class="mt-3 mb-0">Você ainda não criou nenhum evento.</p>
+            <div th:if="${eventos.isEmpty()}" class="ev-empty-state">
+                <i class="bi bi-calendar-plus"></i>
+                <p class="mb-0">Você ainda não criou nenhum evento.</p>
             </div>
 
             <div class="table-responsive" th:if="${!eventos.isEmpty()}">
@@ -45,8 +45,8 @@
                             <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy HH:mm')}">Fim</span>
                         </td>
                         <td>
-                            <span class="badge"
-                                  th:classappend="${evento.status.name() == 'PUBLICADO'} ? 'bg-success' : (${evento.status.name() == 'RASCUNHO'} ? 'bg-warning text-dark' : 'bg-secondary')"
+                            <span class="badge ev-badge"
+                                  th:classappend="${evento.status.name() == 'PUBLICADO'} ? 'badge-status-publicado' : (${evento.status.name() == 'RASCUNHO'} ? 'badge-status-rascunho' : 'badge-status-encerrado')"
                                   th:text="${evento.status}">RASCUNHO</span>
                         </td>
                         <td class="text-end text-nowrap">
