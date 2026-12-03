@@ -8,7 +8,7 @@ O **EventIF** é uma aplicação web monolítica para gerenciamento completo de 
 
 ## Vídeo de Demonstração
 
-- `[LINK DO VÍDEO]`
+- https://youtu.be/lare1WswikM
 
 ## Tecnologias Utilizadas
 
