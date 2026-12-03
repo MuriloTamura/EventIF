@@ -3,7 +3,7 @@
 
 <head th:replace="~{fragments/layout :: head('Gerenciar Categorias')}"></head>
 
-<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary" th:with="paginaAtiva='admin'">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 
@@ -32,7 +32,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-4 d-flex gap-2 align-items-end" style="padding-top: 2rem;">
+                <div class="col-md-4 d-flex gap-2 align-items-end mt-md-4 pt-md-1">
                     <button type="submit" class="btn btn-success">
                         <i class="bi bi-check-lg me-1"></i>Salvar
                     </button>
@@ -50,8 +50,9 @@
             <h2 class="h6 mb-0 fw-bold">Categorias Cadastradas</h2>
         </div>
         <div class="card-body p-0">
-            <div th:if="${categorias.isEmpty()}" class="p-4 text-center text-muted">
-                Nenhuma categoria cadastrada.
+            <div th:if="${categorias.isEmpty()}" class="ev-empty-state">
+                <i class="bi bi-tags"></i>
+                <p class="mb-0">Nenhuma categoria cadastrada.</p>
             </div>
 
             <div class="table-responsive" th:if="${!categorias.isEmpty()}">

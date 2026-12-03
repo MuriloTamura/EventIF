@@ -14,15 +14,15 @@
                 <div class="card-body p-4">
                     <h1 class="h4 fw-bold text-center mb-4">Entrar no EventIF</h1>
 
-                    <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                    <div th:if="${param.error}" class="alert alert-danger ev-alert" role="alert">
                         <i class="bi bi-exclamation-triangle-fill me-2"></i>E-mail ou senha inválidos.
                     </div>
 
-                    <div th:if="${param.logout}" class="alert alert-info" role="alert">
+                    <div th:if="${param.logout}" class="alert alert-info ev-alert" role="alert">
                         <i class="bi bi-info-circle-fill me-2"></i>Você saiu do sistema.
                     </div>
 
-                    <div th:if="${param.expired}" class="alert alert-warning" role="alert">
+                    <div th:if="${param.expired}" class="alert alert-warning ev-alert" role="alert">
                         <i class="bi bi-clock-history me-2"></i>Sua sessão foi encerrada porque suas permissões foram atualizadas. Faça login novamente.
                     </div>
 

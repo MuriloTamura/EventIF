@@ -5,7 +5,7 @@
 
 <head th:replace="~{fragments/layout :: head(${evento.titulo})}"></head>
 
-<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary" th:with="paginaAtiva='eventos'">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 
@@ -20,10 +20,10 @@
         <div class="card-body p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                 <div>
-                    <span class="badge bg-success-subtle text-success border border-success-subtle me-2"
+                    <span class="badge bg-success-subtle text-success border border-success-subtle ev-badge me-2"
                           th:text="${evento.categoria.nome}">Categoria</span>
-                    <span class="badge"
-                          th:classappend="${evento.status.name() == 'PUBLICADO'} ? 'bg-success' : 'bg-secondary'"
+                    <span class="badge ev-badge"
+                          th:classappend="${evento.status.name() == 'PUBLICADO'} ? 'badge-status-publicado' : (${evento.status.name() == 'RASCUNHO'} ? 'badge-status-rascunho' : 'badge-status-encerrado')"
                           th:text="${evento.status}">PUBLICADO</span>
                 </div>
             </div>
@@ -59,8 +59,9 @@
             </h2>
         </div>
         <div class="card-body p-0">
-            <div th:if="${atividades.isEmpty()}" class="p-4 text-center text-muted">
-                Nenhuma atividade cadastrada para este evento.
+            <div th:if="${atividades.isEmpty()}" class="ev-empty-state">
+                <i class="bi bi-calendar-minus"></i>
+                <p class="mb-0">Nenhuma atividade cadastrada para este evento.</p>
             </div>
 
             <div class="table-responsive" th:if="${!atividades.isEmpty()}">
@@ -77,10 +78,12 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr th:each="atividade : ${atividades}">
+                    <tr th:each="atividade : ${atividades}"
+                        th:with="percentualRestante=${atividade.vagas > 0 ? (atividade.vagasRestantes * 100 / atividade.vagas) : 0}">
                         <td class="fw-semibold" th:text="${atividade.titulo}">Atividade</td>
                         <td>
-                            <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle"
+                            <span class="badge ev-badge"
+                                  th:classappend="${atividade.tipo.name() == 'PALESTRA'} ? 'badge-tipo-palestra' : (${atividade.tipo.name() == 'MINICURSO'} ? 'badge-tipo-minicurso' : 'badge-tipo-oficina')"
                                   th:text="${atividade.tipo}">PALESTRA</span>
                         </td>
                         <td th:text="${atividade.ministrante}">Ministrante</td>
@@ -94,6 +97,14 @@
                         <td>
                             <span class="fw-semibold" th:text="${atividade.vagasRestantes}">10</span>
                             <span class="text-muted small" th:text="'/ ' + ${atividade.vagas}">/ 50</span>
+                            <div class="progress ev-vagas-progress" role="progressbar"
+                                 aria-label="Vagas restantes"
+                                 th:attr="aria-valuenow=${percentualRestante}"
+                                 aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar"
+                                     th:classappend="${atividade.vagasRestantes <= 0} ? 'bg-danger' : (${percentualRestante <= 20} ? 'bg-warning' : 'bg-success')"
+                                     th:style="'width:' + ${percentualRestante} + '%'"></div>
+                            </div>
                         </td>
                         <td class="text-end">
                             <span th:if="${evento.status.name() != 'PUBLICADO'}"

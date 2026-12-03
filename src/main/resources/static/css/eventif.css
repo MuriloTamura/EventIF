@@ -1,0 +1,360 @@
+/* ==========================================================================
+   EventIF — Polimento Visual Leve (Bootstrap 5 + Identidade Verde IF)
+   ========================================================================== */
+
+:root {
+    --ev-primary: #198754;
+    --ev-primary-hover: #146c43;
+    --ev-primary-soft: #eaf5ef;
+    --ev-primary-border: #c5e3d2;
+    --ev-bg: #F6F8F7;
+    --ev-surface: #ffffff;
+    --ev-border: #E5E7EB;
+    --ev-text: #212529;
+    --ev-text-muted: #6c757d;
+    --ev-radius-card: 12px;
+    --ev-radius-control: 8px;
+    --ev-transition: 150ms ease;
+}
+
+/* ---------- Base e Tipografia ---------- */
+
+body {
+    background-color: var(--ev-bg) !important;
+    color: var(--ev-text);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+/* ---------- Navbar ---------- */
+
+.ev-navbar {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.ev-navbar .nav-link {
+    border-radius: var(--ev-radius-control);
+    padding: 0.45rem 0.75rem !important;
+    transition: background-color var(--ev-transition), color var(--ev-transition);
+}
+
+.ev-navbar .nav-link:hover,
+.ev-navbar .nav-link:focus-visible {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.ev-navbar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.ev-navbar .dropdown-menu {
+    border-color: var(--ev-border);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    padding: 0.35rem;
+}
+
+.ev-navbar .dropdown-item {
+    border-radius: 6px;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.75rem;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+    border: 1px solid var(--ev-border) !important;
+    border-radius: var(--ev-radius-card);
+    background-color: var(--ev-surface);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05), 0 1px 2px rgba(16, 24, 40, 0.03) !important;
+}
+
+.card-header {
+    border-bottom-color: var(--ev-border);
+    border-top-left-radius: var(--ev-radius-card) !important;
+    border-top-right-radius: var(--ev-radius-card) !important;
+}
+
+.ev-card-hover {
+    transition: transform var(--ev-transition), box-shadow var(--ev-transition), border-color var(--ev-transition);
+}
+
+.ev-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08) !important;
+    border-color: var(--ev-primary-border) !important;
+}
+
+/* Bloco discreto de data no card da página inicial */
+.ev-date-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--ev-radius-control);
+    background-color: var(--ev-primary-soft);
+    border: 1px solid var(--ev-primary-border);
+    line-height: 1.05;
+    flex-shrink: 0;
+}
+
+.ev-date-badge-day {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ev-primary-hover);
+}
+
+.ev-date-badge-month {
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ev-primary);
+}
+
+/* ---------- Botões e Campos ---------- */
+
+.btn {
+    border-radius: var(--ev-radius-control);
+    font-weight: 500;
+    transition: background-color var(--ev-transition), border-color var(--ev-transition),
+                color var(--ev-transition), box-shadow var(--ev-transition);
+}
+
+.btn-success {
+    background-color: var(--ev-primary);
+    border-color: var(--ev-primary);
+}
+
+.btn-success:hover,
+.btn-success:focus-visible {
+    background-color: var(--ev-primary-hover);
+    border-color: var(--ev-primary-hover);
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: var(--ev-radius-control);
+    border-color: #d1d5db;
+    transition: border-color var(--ev-transition), box-shadow var(--ev-transition);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--ev-primary);
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+}
+
+.form-check-input:checked {
+    background-color: var(--ev-primary);
+    border-color: var(--ev-primary);
+}
+
+.btn:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--ev-primary);
+    outline-offset: 2px;
+}
+
+/* ---------- Badges Padronizadas ---------- */
+
+.ev-badge {
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.35em 0.65em;
+    border-radius: 999px;
+    border: 1px solid transparent;
+}
+
+/* Status de evento */
+.badge-status-publicado {
+    background-color: #e8f5ee;
+    color: #146c43;
+    border-color: #bfe0cd;
+}
+
+.badge-status-rascunho {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.badge-status-encerrado {
+    background-color: #eef1f3;
+    color: #4b5563;
+    border-color: #d5dce0;
+}
+
+/* Tipo de atividade */
+.badge-tipo-palestra {
+    background-color: #e8f4fd;
+    color: #0c5460;
+    border-color: #c6e2f5;
+}
+
+.badge-tipo-minicurso {
+    background-color: #eaf5ef;
+    color: #146c43;
+    border-color: #c5e3d2;
+}
+
+.badge-tipo-oficina {
+    background-color: #f3f0ff;
+    color: #4c1d95;
+    border-color: #ddd6fe;
+}
+
+/* ---------- Tabelas ---------- */
+
+.table > thead th {
+    background-color: #f8faf9;
+    color: var(--ev-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--ev-border);
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.table > tbody > tr > td {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom-color: var(--ev-border);
+}
+
+.table-hover > tbody > tr:hover > * {
+    --bs-table-bg-state: #f9fbfa;
+}
+
+/* Barra de progresso de vagas */
+.ev-vagas-progress {
+    height: 6px;
+    border-radius: 999px;
+    background-color: #e9ecef;
+    margin-top: 0.35rem;
+    min-width: 110px;
+}
+
+/* ---------- Alertas Flash ---------- */
+
+.ev-alert {
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+}
+
+/* ---------- Estados Vazios ---------- */
+
+.ev-empty-state {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--ev-text-muted);
+}
+
+.ev-empty-state i {
+    font-size: 2.75rem;
+    color: #adb5bd;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+/* ---------- Paginação ---------- */
+
+.pagination .page-link {
+    border-radius: var(--ev-radius-control) !important;
+    margin: 0 0.15rem;
+    color: var(--ev-primary);
+    border-color: var(--ev-border);
+    transition: background-color var(--ev-transition), border-color var(--ev-transition);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--ev-primary-soft);
+    border-color: var(--ev-primary-border);
+    color: var(--ev-primary-hover);
+}
+
+/* ---------- Páginas de Erro (403 / 404) ---------- */
+
+.ev-error-card {
+    max-width: 520px;
+    width: 100%;
+}
+
+/* ---------- Rodapé ---------- */
+
+.ev-footer {
+    background-color: transparent;
+    border-top: 1px solid var(--ev-border);
+    padding: 1.25rem 0;
+    margin-top: 3rem;
+    color: var(--ev-text-muted);
+    font-size: 0.82rem;
+}
+
+/* ---------- Certificado & Impressão ---------- */
+
+.certificado-box {
+    border: 8px double var(--ev-primary);
+    background-color: #ffffff;
+    border-radius: 4px;
+}
+
+.certificado-assinatura {
+    max-width: 280px;
+}
+
+@page {
+    size: A4 landscape;
+    margin: 10mm;
+}
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    nav,
+    footer,
+    .no-print {
+        display: none !important;
+    }
+
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .certificado-box {
+        box-shadow: none !important;
+        padding: 1.5rem 2rem !important;
+        page-break-inside: avoid;
+    }
+}

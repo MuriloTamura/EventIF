@@ -4,34 +4,6 @@
 <head th:replace="~{fragments/layout :: head('Certificado de Participação')}"></head>
 
 <body class="bg-body-tertiary">
-<style>
-    .certificado-box {
-        border: 8px double #198754;
-        background-color: #ffffff;
-    }
-
-    @media print {
-        .no-print {
-            display: none !important;
-        }
-
-        body {
-            background: #fff !important;
-        }
-
-        .container {
-            max-width: 100% !important;
-            width: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-
-        .certificado-box {
-            box-shadow: none !important;
-        }
-    }
-</style>
-
 <div class="container my-4">
     <div class="d-flex justify-content-between align-items-center mb-3 no-print">
         <a th:href="@{/participante/inscricoes}" class="btn btn-outline-secondary btn-sm">
@@ -90,7 +62,7 @@
                 </p>
             </div>
             <div class="col-md-6 text-center">
-                <div class="border-top border-dark pt-2 mx-auto" style="max-width: 280px;">
+                <div class="border-top border-dark pt-2 mx-auto certificado-assinatura">
                     <p class="fw-semibold mb-0" th:text="${evento.organizador.nome}">Coordenação do Evento</p>
                     <p class="text-muted small mb-0">Coordenação do Evento &mdash; EventIF / IFCE</p>
                 </div>

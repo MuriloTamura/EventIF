@@ -3,7 +3,7 @@
 
 <head th:replace="~{fragments/layout :: head('Minhas Inscrições')}"></head>
 
-<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary" th:with="paginaAtiva='inscricoes'">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 
@@ -22,9 +22,9 @@
 
     <div class="card border-0 shadow-sm">
         <div class="card-body p-0">
-            <div th:if="${inscricoes.isEmpty()}" class="p-5 text-center text-muted">
-                <i class="bi bi-calendar2-x display-5"></i>
-                <p class="mt-3 mb-2">Você ainda não está inscrito em nenhuma atividade.</p>
+            <div th:if="${inscricoes.isEmpty()}" class="ev-empty-state">
+                <i class="bi bi-calendar2-x"></i>
+                <p class="mb-3">Você ainda não está inscrito em nenhuma atividade.</p>
                 <a th:href="@{/}" class="btn btn-success btn-sm">Ver eventos disponíveis</a>
             </div>
 
@@ -47,14 +47,15 @@
                                class="fw-semibold text-decoration-none text-dark"
                                th:text="${inscricao.atividade.evento.titulo}">Evento</a>
                             <div class="mt-1">
-                                <span class="badge"
-                                      th:classappend="${inscricao.atividade.evento.status.name() == 'PUBLICADO'} ? 'bg-success' : 'bg-secondary'"
+                                <span class="badge ev-badge"
+                                      th:classappend="${inscricao.atividade.evento.status.name() == 'PUBLICADO'} ? 'badge-status-publicado' : (${inscricao.atividade.evento.status.name() == 'RASCUNHO'} ? 'badge-status-rascunho' : 'badge-status-encerrado')"
                                       th:text="${inscricao.atividade.evento.status}">PUBLICADO</span>
                             </div>
                         </td>
                         <td>
                             <div class="fw-semibold" th:text="${inscricao.atividade.titulo}">Atividade</div>
-                            <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle"
+                            <span class="badge ev-badge"
+                                  th:classappend="${inscricao.atividade.tipo.name() == 'PALESTRA'} ? 'badge-tipo-palestra' : (${inscricao.atividade.tipo.name() == 'MINICURSO'} ? 'badge-tipo-minicurso' : 'badge-tipo-oficina')"
                                   th:text="${inscricao.atividade.tipo}">PALESTRA</span>
                         </td>
                         <td class="small"

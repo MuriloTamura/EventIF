@@ -3,7 +3,7 @@
 
 <head th:replace="~{fragments/layout :: head('Gerenciar Usuários')}"></head>
 
-<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary" th:with="paginaAtiva='admin'">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 
@@ -14,8 +14,9 @@
 
     <div class="card border-0 shadow-sm">
         <div class="card-body p-0">
-            <div th:if="${usuarios.isEmpty()}" class="p-4 text-center text-muted">
-                Nenhum usuário cadastrado.
+            <div th:if="${usuarios.isEmpty()}" class="ev-empty-state">
+                <i class="bi bi-people"></i>
+                <p class="mb-0">Nenhum usuário cadastrado.</p>
             </div>
 
             <div class="table-responsive" th:if="${!usuarios.isEmpty()}">

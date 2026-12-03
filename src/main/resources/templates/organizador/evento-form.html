@@ -3,7 +3,7 @@
 
 <head th:replace="~{fragments/layout :: head(${evento.id != null} ? 'Editar Evento' : 'Novo Evento')}"></head>
 
-<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary" th:with="paginaAtiva='organizador'">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 

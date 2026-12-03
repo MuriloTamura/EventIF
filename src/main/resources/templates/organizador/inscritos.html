@@ -3,7 +3,7 @@
 
 <head th:replace="~{fragments/layout :: head('Inscritos e Presenças')}"></head>
 
-<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary" th:with="paginaAtiva='organizador'">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 
@@ -36,8 +36,9 @@
         </div>
 
         <div class="card-body p-0">
-            <div th:if="${inscricoes.isEmpty()}" class="p-4 text-center text-muted">
-                Nenhum participante inscrito nesta atividade até o momento.
+            <div th:if="${inscricoes.isEmpty()}" class="ev-empty-state">
+                <i class="bi bi-people"></i>
+                <p class="mb-0">Nenhum participante inscrito nesta atividade até o momento.</p>
             </div>
 
             <form th:if="${!inscricoes.isEmpty()}"
