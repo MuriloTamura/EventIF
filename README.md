@@ -4,8 +4,7 @@ O **EventIF** é uma aplicação web monolítica para gerenciamento completo de 
 
 ## Integrantes
 
-- `[NOME 1]`
-- `[NOME 2]`
+- `Murilo Tamura Nobre`
 
 ## Vídeo de Demonstração
 
