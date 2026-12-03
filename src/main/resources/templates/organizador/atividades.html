@@ -3,8 +3,8 @@
 
 <head th:replace="~{fragments/layout :: head('Atividades do Evento')}"></head>
 
-<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
-<nav th:replace="~{fragments/layout :: navbar}" th:with="paginaAtiva='organizador'"></nav>
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary" th:with="paginaAtiva='organizador'">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: mensagens}"></div>
 
 <main class="container my-4 flex-grow-1">
